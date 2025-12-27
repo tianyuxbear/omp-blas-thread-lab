@@ -124,10 +124,10 @@ int main() {
     std::cout << "  -> Pool should NOT shrink\n\n";
 
     // ------------------------------------------------------------
-    // Stage 4: Expand to full cores
+    // Stage 4: Expand to 64 cores
     // ------------------------------------------------------------
-    std::cout << "[Stage 4] Set num_threads(" << logical_cores << "), run BLAS\n";
-    openblas_set_num_threads(logical_cores);
+    std::cout << "[Stage 4] Set num_threads(" << 64 << "), run BLAS\n";
+    openblas_set_num_threads(64);
     run_small_gemm();
     std::cout << "  Process threads: " << count_process_threads() << "\n";
     std::cout << "  openblas_get_num_threads(): " << openblas_get_num_threads() << "\n";
@@ -141,7 +141,7 @@ int main() {
     run_small_gemm();
     std::cout << "  Process threads: " << count_process_threads() << "\n";
     std::cout << "  openblas_get_num_threads(): " << openblas_get_num_threads() << "\n";
-    std::cout << "  -> Pool should still be " << logical_cores << "\n\n";
+    std::cout << "  -> Pool should still be " << 64 << "\n\n";
 
     // ------------------------------------------------------------
     // Summary
